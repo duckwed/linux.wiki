@@ -1,4 +1,5 @@
-Welcome to the linux wiki!
+# linux用户管理
+
 建组
 groupadd user
 建用户关联组
@@ -24,7 +25,7 @@ Cmnd_Alias INS =/usr/bin/yum,\
                  !/usr/bin/passwd,/usr/bin/passwd [A-Za-z]*,/usr/bin/passwd root
 普通用户也必须要有安装的权限，不然玩个蛋蛋；
 因为换行了，所以用了\，！表示禁止执行，不能让普通用户改了root用户密码，那就搞大发了，呵呵！
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
 所以平时需要安装软件的时候，回车输入当前普通用户的密码就行！
 sudo yum install php 
 
