@@ -4,10 +4,11 @@ groupadd user
 建用户关联组
 useradd -g user learnA
 为什么要这么建用户？因为此时建立的用户，它的home目录属性是属于learnA的，而不是root
-# if
-# useradd learnA
-# cd /home
-# ls -l查看learnA的文件属性会属于root
+if    {
+useradd learnA
+cd /home
+ls -l查看learnA的文件属性会属于root
+    }
 chown learnA:user learnA ,修改文件夹的属性
 
 如果建立一个文件夹，允许其他用户可读不可写
