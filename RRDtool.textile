@@ -1,0 +1,18 @@
+默认300s记录一次
+记录到数据库里面的不一定就是服务器传给监控器的值
+PDP，primary data point 主要数据节点，存储在RRA 资源库里；
+多个PDP构成一个聚合CDP；
+DS 数据源，DST有多个格式，GAUGE,COUNTER,DERVE
+安装RRDtool，用rpm包
+rrdtool,rrdtool-devel,rrdtoo-perl;
+rpm -ivh rrdtool-x.x.x.rpm rrdtoo-devel-x.x.rpm
+yum -y --nogpgcheck install rrdtoolxx.rpm
+rrdtool create filename -b start-time --step DS:ds-name RRA
+example:5s记录一次
+rrdtool create test.rrd --step 5 --start now DS:testds:GAUGE:8:0:U RRA:AVERAGE:XXXX
+ 8：超过8s表示unknown
+ 0：最小为0
+ U:最大为32768
+其他的太复杂了。。不记录了。
+rrdtool info test.rrd 查看新建的文件格式
+
