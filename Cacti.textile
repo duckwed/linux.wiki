@@ -178,3 +178,4 @@ vi /include/config.php
 $url_path下面新增
 $plugin
 访问cacti，插件管理----安装---启用
+如果监控远程主机上的mysql连接
