@@ -169,3 +169,12 @@ wq!
 15集后半部分有完成视频
 手工定义好的东西，可以导出模板，对数据，绘图模板之类都可以保存本地
 防止服务器奔溃后，模板就没了。所以后续就导入即可。
+
+安装插件
+1.安装setting插件 settings-v0.7-xx.tar.gz
+2.安装报警插件thold-v0.4.xx.tar.gz
+tar xf xx.tar.gz -C /../cacti/plugins/
+vi /include/config.php
+$url_path下面新增
+$plugin
+访问cacti，插件管理----安装---启用
