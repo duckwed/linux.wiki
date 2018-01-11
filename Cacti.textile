@@ -179,3 +179,9 @@ $url_path下面新增
 $plugin
 访问cacti，插件管理----安装---启用
 如果监控远程主机上的mysql连接
+cactiWMI 模板：监控windows主机（启用wmi）
+mysql-cacti模板：监控数据库的模板
+npc模板 cacti和nagois联动的模板
+不懂的可以看看下面两本书
+cacti_0.8_beginner's.pdf
+cacti_0.8_network_monitor.pdf
