@@ -130,3 +130,40 @@ gauge
 
 Data sources————关联device
 add---选择数据模板和主机device
+
+有了数据源之后可以创建图片模板，参照往期格式
+最后一项vertical label需要修改，图片的纵坐标说明 tcp_connections
+create
+graph item---add,制定数据源snmp-tcpconnections
+CF average
+text format ：established
+create
+如果需要图片底部显示多个item，可以再次add
+graph item 选择gprint
+graph management--graph template items
+add --add 图片模板
+
+rrdtool fetch x.rrd
+date +%s
+自我压力测试
+ab -c 1000 http://ip/index.php
+
+要监控多种状态，脚本怎么写
+
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+vi tcp tcpconn.sh
+#!/bin/bash
+#$1:hostname or ip  #希望用户直接用脚本进行参数传递的，先定义下
+#$2:snmp community
+SNMPNETSTAT=/usr/bin/snmpnetstat    #引用全路径
+tempfile='mktemp /tmp/$1_tcpconn.XXXX'
+$SNMPNETSTAT -v 2c -c $2 -Can -Cp tcp $1 > $TEMPFILE
+ESTABLISHED='grep -i "ESTABLISHED" $TEMPFILE | wc -l'
+TIMEWAIT='grep -i "TIMEWAIT" $TEMPFILE | wc -l'
+SYNRECEIVED='grep -i "SYNRECEIVED" $TEMPFILE | wc -l'
+#输出
+echo -n "established:$ESTABLISHED timewait:$TIMEWAIT synreceived:$SYNRECEIVED"
+wq!
+
+./tcpconn.sh localhost mypublic  测试下
+15集后半部分有完成视频
