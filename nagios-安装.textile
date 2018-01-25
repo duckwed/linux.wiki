@@ -1,0 +1,8 @@
+
+groupadd nagcmd
+useradd -G nagcmd nagios
+passwd nagios
+
+将apache加入到nagcmd组，以便于在通过web几口操作nagios有权限
+usermod -a -G nagcmd apache
+
